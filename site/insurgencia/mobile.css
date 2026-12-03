@@ -1,0 +1,22 @@
+/* Entendência: camada de toque. Tudo condicionado a html.touch (definido por js/mobile.js). */
+html.touch,html.touch body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#tcWrap{display:none;position:fixed;inset:0;z-index:7;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#tcPad{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));pointer-events:none}
+#tcJoy{position:relative;width:min(34vh,150px);height:min(34vh,150px);border-radius:50%;background:#14213d66;border:4px solid #ffd23acc;pointer-events:auto;touch-action:none}
+#tcThumb{position:absolute;left:50%;top:50%;width:46%;height:46%;margin:-23% 0 0 -23%;border-radius:50%;background:#ffd23a;border:4px solid #3b2a2a;box-shadow:0 4px 0 #b4411f}
+#tcBtns{position:absolute;right:calc(max(18px,env(safe-area-inset-right)) + 56px);bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:12px;pointer-events:none}
+.tcB{pointer-events:auto;touch-action:none;font:700 22px "Pixelify Sans","Trebuchet MS",sans-serif;color:#3b2a2a;background:#ffd23a;border:4px solid #3b2a2a;box-shadow:0 5px 0 #b4411f;border-radius:50%;padding:0;cursor:pointer}
+.tcB.lg{width:min(22vh,92px);height:min(22vh,92px);font-size:32px}
+.tcB.md{width:min(19vh,78px);height:min(19vh,78px);font-size:17px;margin-bottom:34px;background:#fff8e1}
+.tcB.sm{width:min(15vh,62px);height:min(15vh,62px);margin-bottom:96px;background:#fff8e1}
+.tcB.on{transform:translateY(3px);box-shadow:0 2px 0 #b4411f;filter:brightness(1.1)}
+#tcTop{position:absolute;right:max(10px,env(safe-area-inset-right));bottom:44vh;pointer-events:none}
+.tcB.xs{width:48px;height:48px;font-size:14px;border-radius:12px;background:#fff8e1}
+/* telas de toque em paisagem: o aviso de "só computador" não vale; em retrato pede para girar */
+@media (pointer:coarse) and (orientation:portrait){#mobile{display:flex!important}}
+@media (pointer:coarse) and (orientation:landscape){#mobile{display:none!important}}
+
+#tcCross{display:none;grid-template-columns:repeat(3,min(14vh,58px));grid-template-rows:repeat(2,min(14vh,58px));gap:8px;pointer-events:none}
+.tcB.cx{width:100%;height:100%;font-size:22px;border-radius:12px;background:#fff8e1}
+.tcB.cx.u{grid-column:2;grid-row:1}.tcB.cx.l{grid-column:1;grid-row:2}.tcB.cx.d{grid-column:2;grid-row:2}.tcB.cx.r{grid-column:3;grid-row:2}
+.tcB.ent{font-size:15px;margin-bottom:110px}

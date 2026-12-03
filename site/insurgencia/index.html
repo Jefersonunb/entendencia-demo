@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Insurgência</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+  @font-face{font-family:"Pixelify Sans";font-weight:400;font-display:swap;src:url(assets/fonts/pixelify-sans-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:"Pixelify Sans";font-weight:700;font-display:swap;src:url(assets/fonts/pixelify-sans-latin-700-normal.woff2) format("woff2")}
+  html,body{margin:0;height:100%;background:#111;color:#3b2a2a;font-family:"Pixelify Sans","Trebuchet MS",sans-serif;overflow:hidden}
+  #game{position:fixed;inset:0}
+  #titulo{position:fixed;inset:0;z-index:5;background:#111}
+  #st{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;background:linear-gradient(#4aa8ff 0%,#9ad8ff 45%,#ffe6a8 70%)}
+  #st canvas{image-rendering:pixelated;position:absolute}
+  .t{position:absolute;left:0;right:0;text-align:center;font-weight:700;color:#ffd23a;text-shadow:0 6px 0 #b4411f,4px 4px 0 #3b2a2a,-3px -3px 0 #3b2a2a,3px -3px 0 #3b2a2a,-3px 3px 0 #3b2a2a}
+  .sub{position:absolute;left:0;right:0;text-align:center;color:#fff8e1;text-shadow:2px 2px 0 #3b2a2a;font-size:22px}
+  .b{position:absolute;left:50%;width:300px;margin-left:-150px;text-align:center;font:700 26px "Pixelify Sans";padding:12px 0;background:#ffd23a;color:#3b2a2a;border:4px solid #3b2a2a;box-shadow:0 6px 0 #b4411f;border-radius:8px;cursor:pointer;box-sizing:content-box;text-decoration:none}
+  .b.s{background:#fff8e1;font-size:20px;padding:8px 0;box-shadow:0 4px 0 #a98}
+  .b:hover,.b:focus{filter:brightness(1.1);transform:translateY(-2px);outline:3px solid #fff}
+  .f{position:absolute;left:0;right:0;text-align:center;font-size:14px;color:#fff8e1;text-shadow:1px 1px 0 #3b2a2a}
+  #msg{position:absolute;left:0;right:0;top:196px;text-align:center;font-size:16px;color:#ffe0dc;text-shadow:1px 1px 0 #3b2a2a;min-height:20px}
+  @keyframes pu{0%,100%{opacity:.6}50%{opacity:1}}
+  @keyframes dr{from{transform:translateX(-300px)}to{transform:translateX(1500px)}}
+  .pu{animation:pu 2.4s ease-in-out infinite}
+  #info{position:absolute;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:4}
+  #info div{width:640px;background:#fff8e1;border:4px solid #3b2a2a;border-radius:10px;padding:22px 28px;font-size:18px;line-height:1.5}
+  #info h2{margin:0 0 8px;color:#b4411f}
+  #mundo{position:absolute;inset:0;background:#000b;display:none;z-index:6}
+  #mundo .mp{position:absolute;left:50px;top:24px;width:1180px;height:672px;background:#fff8e1;border:4px solid #3b2a2a;border-radius:10px;display:flex;flex-direction:column;box-shadow:0 8px 0 #0006}
+  #mundo .mh{display:flex;align-items:center;justify-content:space-between;padding:12px 24px 0}
+  #mundo h2{margin:0;color:#b4411f;font-size:32px}
+  #mtabs{display:flex;gap:8px;padding:10px 24px 0;flex-wrap:wrap}
+  #mtabs a{font:700 17px "Pixelify Sans";padding:6px 14px;border:3px solid #3b2a2a;border-radius:8px;background:#fff;color:#3b2a2a;cursor:pointer}
+  #mtabs a.on{background:#ffd23a;box-shadow:0 3px 0 #b4411f}
+  #mtabs a:hover,#mtabs a:focus{outline:3px solid #14213d}
+  #mbody{flex:1;overflow-y:auto;margin:10px 8px 14px 0;padding:4px 24px 16px 28px;font-size:18px;line-height:1.5;color:#3b2a2a;outline:none;scrollbar-width:thin;scrollbar-color:#b4411f #f0e0b0}
+  #mbody h3{margin:20px 0 6px;color:#b4411f;font-size:23px;border-bottom:3px dotted #e8a45a;padding-bottom:2px}
+  #mbody h3:first-child{margin-top:4px}
+  #mbody p{margin:6px 0}
+  #mbody ul,#mbody ol{margin:6px 0;padding-left:26px}
+  #mbody li{margin:4px 0}
+  #mbody .q{border-left:6px solid #ffd23a;background:#fff3c4;padding:8px 14px;font-style:italic}
+  #mbody .q span{font-style:normal;font-weight:700;margin-left:8px}
+  #mbody .tl div{border-left:6px solid #e8a45a;padding:4px 0 4px 14px;margin:8px 0}
+  #mbody .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:8px 0}
+  #mbody .card{background:#fff;border:3px solid #3b2a2a;border-radius:8px;padding:10px 14px;font-size:16px;line-height:1.4}
+  #mbody .card b:first-child{display:block;color:#14213d;font-size:18px}
+  #mbody .card i{display:block;color:#6a4a2a;font-size:14px;margin:2px 0 4px}
+  #mbody .card.r{border-color:#4c9f38}
+  #mbody .card.p{border-color:#8a4a9a}
+  #mbody table{border-collapse:collapse;width:100%;margin:8px 0;font-size:16px}
+  #mbody th,#mbody td{border:2px solid #3b2a2a;padding:5px 10px;text-align:left;vertical-align:top}
+  #mbody th{background:#ffd23a}
+  #mbody .n{font-size:14px;color:#6a4a2a}
+  #mobile{display:none;position:fixed;inset:0;z-index:9;background:#d6f0ff;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:20px}
+  @media (max-width:820px) and (pointer:fine){#mobile{display:flex}}
+</style>
+<link rel="stylesheet" href="mobile.css?v=20261218">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#d1442e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<div id="mobile"><div><h1>Insurgência</h1><p>Este jogo funciona apenas em computador, com teclado e mouse.</p></div></div>
+<div id="titulo"><div id="st">
+  <div class="pu" style="position:absolute;left:900px;top:90px;width:120px;height:120px;border-radius:50%;background:#fff3a0;box-shadow:0 0 0 14px #fff3a066,0 0 0 34px #fff3a033"></div>
+  <div id="nuv"></div>
+  <div style="position:absolute;left:0;right:0;top:470px;height:260px;background:#6bc84a"></div>
+  <div style="position:absolute;left:0;right:0;top:470px;height:10px;background:#4da83a"></div>
+  <div aria-hidden="true" style="position:absolute;left:1086px;top:170px;width:64px;height:310px;background:linear-gradient(90deg,#4a4a58,#6a6a78 40%,#3a3a44);border:4px solid #2a1f2d;border-bottom:0;box-shadow:inset 0 -60px 0 #3a3a44"></div>
+  <div aria-hidden="true" style="position:absolute;left:1074px;top:150px;width:88px;height:26px;background:#3a3a44;border:4px solid #2a1f2d"></div>
+  <div aria-hidden="true" class="pu" style="position:absolute;left:1104px;top:118px;width:28px;height:28px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 6px #ff3b3b55,0 0 30px 10px #ff3b3b66;border:3px solid #2a1f2d"></div>
+  <div aria-hidden="true" style="position:absolute;left:0;top:206px;width:60px;height:18px;animation:dr 26s linear infinite;animation-delay:-6s"><div style="width:44px;height:12px;margin:3px 8px;background:#7a4ab8;border:3px solid #2a1f2d;border-radius:3px;box-shadow:-8px -8px 0 -4px #dfe8f0,48px -8px 0 -4px #dfe8f0"></div></div>
+  <div aria-hidden="true" style="position:absolute;left:0;top:250px;width:60px;height:18px;animation:dr 34s linear infinite;animation-delay:-20s"><div style="width:36px;height:10px;margin:3px 8px;background:#8a96b0;border:3px solid #2a1f2d;border-radius:3px"></div></div>
+  <div class="t" style="top:36px;font-size:104px">Insurgência</div>
+  <div class="sub" style="top:150px">Veredália desperta contra a Torre · um jogo de ação e de Roda</div>
+  <div id="msg" role="alert"></div>
+  <div id="demoTag" style="display:none;position:absolute;left:0;top:660px;padding:6px 26px 6px 18px;background:#d1442e;color:#fff8e1;font:700 20px 'Pixelify Sans',sans-serif;border:4px solid #3b2a2a;border-left:0;box-shadow:0 4px 0 #3b2a2a;z-index:3">VERSÃO DE TESTE · DEMO</div>
+  <a class="b" id="bVered" tabindex="0" style="top:262px;display:none"></a>
+  <a class="b" id="bJogar" tabindex="0" style="top:262px">▶ Jogar</a>
+  <a class="b s" id="bMundo" tabindex="0" style="top:336px">Conheça Veredália</a>
+  <a class="b s" id="bNovo" tabindex="0" style="top:392px;display:none">Recomeçar do zero</a>
+  <a class="b s" id="bInfo" tabindex="0" style="top:392px">Como jogar · Som · Créditos</a>
+  <a class="b s" id="bAcc" tabindex="0" role="button" style="top:448px">♿ Acessibilidade</a>
+  <a class="b s" id="bFull" tabindex="0" style="left:auto;right:24px;top:20px;margin:0;width:150px;font-size:16px;padding:6px 0">⛶ Tela cheia</a>
+  <div id="mundo"><div class="mp"><div class="mh"><h2>Conheça Veredália</h2><a class="b s" id="mFecha" tabindex="0" style="position:static;margin:0;width:110px;font-size:16px;padding:5px 0">✕ Fechar</a></div><div id="mtabs" role="tablist"></div><div id="mbody" tabindex="0"></div></div></div>
+  <a class="b" id="bVig" href="#" style="top:262px;display:none">Entrar pelo Vigiante</a>
+  <div id="info"><div><h2>Como jogar</h2>Setas ou WASD andam, Espaço pula, E fala. <b>Z</b> atira (segure), <b>X</b> usa o poder da Água-Fala, <b>R</b> troca de poder (ou monta no veículo, nos mapas), <b>B</b> chama um aliado, <b>I</b> abre o Arsenal, Q Verte um Ruído, V liga o modo assistido. G Guia, C Caderno, F Atividades, Esc sai. Também funciona com controle.<h2 style="margin-top:14px">Créditos</h2>Insurgência, versão de ação derivada da Entendência (Fiocruz Brasília).<br><br><a class="b s" id="bFecha" tabindex="0" style="position:static;display:block;margin:0 auto;width:200px">Fechar</a></div></div>
+</div></div>
+<div id="game"></div>
+<script src="vendor/phaser.min.js"></script>
+<script src="js/audio.js?v=20261301"></script>
+<script src="js/arte.js?v=20261228"></script>
+<script src="js/fatores.js?v=20261119"></script>
+<script src="js/mundo.js?v=20261301"></script>
+<script src="js/logo.js?v=20261201"></script>
+<script src="js/acessib.js?v=20261226"></script>
+<script src="js/game.js?v=20261301"></script>
+<script src="js/ins_arte.js?v=20261301"></script>
+<script src="js/ins_dados.js?v=20261301"></script>
+<script src="js/insurgencia.js?v=20261301"></script><!-- QA2 29/11/2026: versão nova (save com revisão, fila do Mutirão) -->
+
+<script src="js/mobile.js?v=20261225"></script>
+<script>
+(function(){
+  var st=document.getElementById('st'), msg=document.getElementById('msg'), T={};
+  function fit(){var w=window.innerWidth||document.documentElement.clientWidth,h=window.innerHeight||document.documentElement.clientHeight,k=Math.min(w/1280,h/720);st.style.transform='scale('+k+')';st.style.left=Math.max(0,(w-1280*k)/2)+'px';st.style.top=Math.max(0,(h-720*k)/2)+'px'}
+  fit();addEventListener('resize',fit);addEventListener('load',fit);
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(document.documentElement);
+  setTimeout(fit,300);setTimeout(fit,1200);
+  function put(key,x,y,sc){var o=T[key]; if(!o)return; var c=document.createElement('canvas'); c.width=o.width; c.height=o.height; c.getContext('2d').drawImage(o,0,0); c.style.cssText='left:'+x+'px;top:'+y+'px;width:'+o.width*sc+'px;height:'+o.height*sc+'px'; st.insertBefore(c,document.getElementById('bJogar'))}
+  function cloud(y,sp,d,k){var c=document.createElement('div');c.style.cssText='position:absolute;top:'+y+'px;left:0;width:'+90*k+'px;height:'+28*k+'px;background:#fff;border-radius:40px;box-shadow:'+30*k+'px -'+14*k+'px 0 #fff,'+60*k+'px 0 0 #fff;animation:dr '+sp+'s linear infinite;animation-delay:-'+d+'s;opacity:.9';document.getElementById('nuv').appendChild(c)}
+  try{
+    cloud(230,70,10,1);cloud(300,95,50,.8);cloud(190,120,80,.7);
+    [[60,470,200],[300,455,260],[980,462,240]].forEach(function(h){var d=document.createElement('div');d.style.cssText='position:absolute;left:'+h[0]+'px;top:'+(h[1]-h[2]*.6+10)+'px;width:'+h[2]*2+'px;height:'+(480-(h[1]-h[2]*.6+10))+'px;border-radius:50% 50% 0 0;background:#7fd35a';st.insertBefore(d,document.getElementById('bJogar'))});
+    T=ARTE.build();
+    put('cid_vila',486,506,2.2);put('ct_jequi',70,420,4);put('ct_ipe',1020,440,4);put('ct_palmeira',250,470,3.4);put('ct_pinheiro',1130,480,3.4);put('ct_coqueiro',860,490,3);put('ct_mandacaru',150,590,3);
+  }catch(e){ if(window.console)console.error('tela inicial:',e); }
+  try{ var lg=EntLogo.canvas(4); lg.style.cssText='position:absolute;left:136px;top:6px;width:160px;height:160px;image-rendering:pixelated;filter:drop-shadow(0 4px 0 #0003)'; lg.setAttribute('aria-label','Logo: roda de pessoas ao pé do buriti'); st.insertBefore(lg,document.getElementById('bJogar')); EntLogo.favicon(); }catch(e){ if(window.console)console.error('logo:',e); }
+  // tela cheia: padrão ao iniciar o jogo (clique/Enter conta como gesto do usuário); o botão "Tela cheia" e Esc do navegador alternam
+  function telaCheia(){var d=document,e=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement)return;var f=e.requestFullscreen||e.webkitRequestFullscreen;if(f){try{var p=f.call(e);if(p&&p.catch)p.catch(function(){})}catch(x){}}}
+  function alternaTela(){var d=document;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else telaCheia()}
+  document.addEventListener('fullscreenchange',fit);
+  // o navegador só libera tela cheia após um gesto: o primeiro clique ou tecla na tela inicial já a ativa
+  (function(){function auto(e){ if(e.target&&e.target.closest&&e.target.closest('#bFull,.b,#info,#mundo,#accP'))return; if(e.type==='keydown'&&(e.key==='Enter'||e.key===' '))return; if(e.type==='keydown'&&(e.key==='Escape'||e.key==='F11'))return; telaCheia(); rm() }
+    function rm(){removeEventListener('pointerdown',auto,true);removeEventListener('keydown',auto,true)}
+    addEventListener('pointerdown',auto,true);addEventListener('keydown',auto,true)})();
+  function act(el,fn){el.addEventListener('click',function(e){e.preventDefault();fn()});el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})}
+  var LOGIN_VIGIANTE=window.ENT_LOGIN_URL||'/jogo/entrar/', nome='Insurgente', token=null, pronto=false;
+  var info=document.getElementById('info');
+  act(document.getElementById('bFull'),alternaTela);
+  act(document.getElementById('bInfo'),function(){info.style.display='flex'});
+  act(document.getElementById('bFecha'),function(){info.style.display='none'});
+  // Conheça Veredália: história, finalidades, personagens, reinos, línguas
+  var mundo=document.getElementById('mundo'), mtabs=document.getElementById('mtabs'), mbody=document.getElementById('mbody'), mi=0;
+  function mShow(i){var M=window.MUNDO||[];if(!M.length)return;mi=(i+M.length)%M.length;Array.prototype.forEach.call(mtabs.children,function(a,k){a.className=k===mi?'on':'';a.setAttribute('aria-selected',k===mi)});mbody.innerHTML=M[mi].h;mbody.scrollTop=0}
+  function mAbre(){var M=window.MUNDO||[];if(!mtabs.children.length){M.forEach(function(s,k){var a=document.createElement('a');a.tabIndex=0;a.setAttribute('role','tab');a.textContent=s.t;act(a,function(){mShow(k)});mtabs.appendChild(a)})}mundo.style.display='block';mShow(mi);mbody.focus()}
+  function mFecha(){mundo.style.display='none';document.getElementById('bMundo').focus()}
+  act(document.getElementById('bMundo'),mAbre);
+  act(document.getElementById('mFecha'),mFecha);
+  addEventListener('keydown',function(e){
+    if(e.key==='Escape'){info.style.display='none';if(mundo.style.display==='block')mFecha()}
+    else if(mundo.style.display==='block'){if(e.key==='ArrowRight'){e.preventDefault();mShow(mi+1)}else if(e.key==='ArrowLeft'){e.preventDefault();mShow(mi-1)}}
+  });
+  // QA2 29/11/2026: o save local usa uma chave com o identificador da pessoa (uid), não só o primeiro nome; a chave antiga ('entendencia_<Nome>') ainda conta para mostrar "Recomeçar"
+  var uid=null;
+  function chave(n){return window.EntChave?window.EntChave(n,uid,null):'insurgencia_'+n}
+  function temSave(n){try{return !!(localStorage.getItem(chave(n))||localStorage.getItem('insurgencia_'+n))}catch(e){return false}}
+  // QA2 29/11/2026: guarda a sala (Veredália) para o botão "Entrar pelo Vigiante" da tela de sessão expirada voltar a ela
+  function guardaSala(mu){try{if(mu&&mu.id!=null){sessionStorage.setItem('entendencia_sala',String(mu.id));localStorage.setItem('entendencia_sala',String(mu.id))}else{sessionStorage.removeItem('entendencia_sala');localStorage.removeItem('entendencia_sala')}}catch(e){}}
+  function salaGuardada(){var s=null;try{s=sessionStorage.getItem('entendencia_sala')||localStorage.getItem('entendencia_sala')}catch(e){}return s&&/^\d+$/.test(s)?s:null}
+  var meMundo=null;
+  function liberar(n,tok,mu,u){nome=n;token=tok;pronto=true;meMundo=mu||null;uid=u||null; if(tok)guardaSala(meMundo); if(/github\.io$/.test(location.hostname)){/* 02/12/2026: rótulo de demo só na versão publicada no GitHub Pages */window.ENT_DEMO=true;document.getElementById('demoTag').style.display='';document.title='Insurgência (versão de teste)'}
+    if(meMundo){ // entrou pela Sala de Cooperação: Veredália do território (multiplayer) + jornada pessoal (solo)
+      var v=document.getElementById('bVered'),j=document.getElementById('bJogar');
+      v.textContent='▶ Veredália de '+meMundo.nome; v.style.display=''; v.style.cssText+=';overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:22px';
+      j.textContent='Jornada pessoal (solo)'; j.className='b s'; j.style.top='336px';
+      document.getElementById('bMundo').style.top='392px'; document.getElementById('bInfo').style.top='448px';
+      v.focus(); return }
+    if(temSave(n)){document.getElementById('bNovo').style.display='';document.getElementById('bInfo').style.top='448px'} document.getElementById('bJogar').focus()}
+  function go(modo,zera){ if(!pronto)return; if(window.Snd)Snd.init(); telaCheia(); document.getElementById('titulo').style.display='none'; window.EntStart({nome:nome,token:token,uid:uid,mundo:(modo==='mundo'&&meMundo)?meMundo:null,reset:!!zera}); } // QA 29/11/2026: reset avisa o jogo para não recarregar o save do servidor · QA2 29/11/2026: uid
+  act(document.getElementById('bJogar'),function(){go('solo')});
+  act(document.getElementById('bVered'),function(){go('mundo')});
+  act(document.getElementById('bNovo'),function(){ if(confirm('Apagar o progresso e recomeçar?')){try{localStorage.removeItem(chave(nome)); if(!uid)localStorage.removeItem('insurgencia_'+nome)}catch(e){} go('solo',true)} }); // QA2 29/11/2026: com uid apaga só a chave da pessoa (a antiga, por nome, pode ser de outra pessoa com o mesmo nome)
+  function viaVigiante(txt){msg.textContent=txt;var v=document.getElementById('bVig'),s=salaGuardada();v.href=LOGIN_VIGIANTE+(s?(LOGIN_VIGIANTE.indexOf('?')>=0?'&':'?')+'sala='+encodeURIComponent(s):'');v.style.display=''; /* QA2 29/11/2026: preserva ?sala= */document.getElementById('bJogar').style.display='none'}
+  // Insurgência: jogo independente, sem login. O progresso fica salvo só neste navegador.
+  liberar('Insurgente',null);
+})();
+</script>
+</body>
+</html>

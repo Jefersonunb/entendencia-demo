@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Insurgência · arte</title>
+<body style="background:#8fd0ff;font:12px sans-serif;margin:8px">
+<div id="g" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+<script src="js/ins_arte.js"></script>
+<script>
+var a=INS_ARTE.build(),g=document.getElementById('g');
+Object.keys(a).forEach(function(k){ if(/_1$/.test(k))return; var c=a[k],d=document.createElement('div'); d.style.cssText='background:#6bc84a;padding:4px;text-align:center';
+var z=document.createElement('canvas'); z.width=c.width*4; z.height=c.height*4; var x=z.getContext('2d'); x.imageSmoothingEnabled=false; x.drawImage(c,0,0,z.width,z.height); d.appendChild(z); d.appendChild(document.createElement('br')); d.appendChild(document.createTextNode(k)); g.appendChild(d); });
+</script></body>

@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Entendência · galeria de arte</title>
+<style>body{background:#789;color:#fff;font:14px sans-serif;margin:12px}.i{display:inline-block;margin:6px;text-align:center;vertical-align:bottom}canvas,img{image-rendering:pixelated}</style>
+<h3>Galeria de arte (procedural + PNG)</h3><div id="o"></div>
+<script src="js/arte.js"></script>
+<script>
+var S = +(location.hash.slice(1)) || 4, o = document.getElementById('o'), a = ARTE.build();
+Object.keys(a).forEach(function (k) { var c = a[k], d = document.createElement('div'); d.className = 'i'; c.style.width = c.width * S + 'px'; c.style.height = c.height * S + 'px'; d.appendChild(c); d.appendChild(document.createElement('br')); d.appendChild(document.createTextNode(k)); o.appendChild(d); });
+</script>

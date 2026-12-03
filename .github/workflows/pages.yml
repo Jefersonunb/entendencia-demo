@@ -1,12 +1,17 @@
-name: Publicar demo
+# Gerado pelo publicador automático (publicador-demos do Vigiante). Publica a pasta site/ no GitHub Pages.
+name: Publicar demos no GitHub Pages
 on:
   push:
     branches: [main]
-  workflow_dispatch: {}
+    paths: ['site/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -15,15 +20,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Descompactar
-        run: |
-          mkdir _site
-          unzip -q demo.zip -d _site
-          mkdir _site/insurgencia
-          unzip -q insurgencia.zip -d _site/insurgencia
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: site
       - id: deployment
         uses: actions/deploy-pages@v4

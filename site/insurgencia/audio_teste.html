@@ -1,0 +1,12 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Entendência · teste de trilhas</title>
+<style>body{font-family:Trebuchet MS,Verdana,sans-serif;background:#d6f0ff;color:#3b2a2a;padding:24px}button{margin:4px;padding:10px 16px;border:0;border-radius:6px;background:#ffd23a;font-weight:bold;cursor:pointer}button.n{background:#9be37a}h2{margin-top:22px}</style>
+<h1>Teste de trilhas</h1><p>Clique para ouvir. Verdes = novas (direção brasileira); amarelas = versões chip anteriores.</p>
+<div id="n"></div><h2>Todas</h2><div id="a"></div><h2>Efeitos e jingles</h2><div id="e"></div><p><button onclick="Snd.stop()">Parar</button></p>
+<script src="js/audio.js"></script><script>
+var novas=['rio','igarape','titulo','mapa','vila','salao','convites','roda','varanda','rota','fila','mapaleo','nascente','canteiro','mapa_pronto'];
+function b(el,t,f,c){var x=document.createElement('button');x.textContent=t;if(c)x.className=c;x.onclick=function(){Snd.init();f();};document.getElementById(el).appendChild(x);}
+novas.forEach(function(k){b('n',k+' (nova)',function(){Snd.play(k);},'n');b('n',k+' (chip anterior)',function(){Snd.play(k+'_chip');});});
+Snd.songs().forEach(function(k){b('a',k,function(){Snd.play(k);});});
+['jump','saber','good','bad','verter','check','fall','door','stamp','lua'].forEach(function(k){b('e',k,function(){Snd.sfx(k);});});
+['vitoria','lua','roda'].forEach(function(k){b('e','jingle '+k,function(){Snd.jingle(k);});});
+</script></html>
